@@ -1,0 +1,122 @@
+import java.util.*;
+class BankAcctount{
+    Scanner s=new Scanner(System.in);
+    String name;
+    int acctno;
+    int setpin;
+    double balance;
+    void create(){
+        System.out.print("Name:");
+        name=s.nextLine();
+        System.out.print("Acctount NO:");
+        acctno=s.nextInt();
+        System.out.print("Set Pin:");
+        setpin=s.nextInt();
+        System.out.println("Acctount Created Successfully");
+    }
+     boolean login(int acct,int pin){
+        int fix_acct=12345;
+        int fix_pin=7777;
+        if(acct==fix_acct && pin==fix_pin){
+            System.out.println("Login Successfull");
+            return true;
+        }else{
+            System.out.println("Invalid Acctount No or Pin");
+            return false;
+        }
+    }
+    void deposit(double deamt){
+        if(deamt > 0){
+            balance+=deamt;
+            System.out.println("Deposited Successfull");
+        }else{
+            System.out.println("Invalid Amount");
+        }
+        
+    }
+    void withdraw(double amt,int pass){
+        int set_pass=2345;
+        if(pass==set_pass){
+            if(amt>0 && amt<=balance){
+                balance-=amt;
+                System.out.println("Withdraw Successfull");
+            }
+            else{
+                System.out.println("Insufficent Balance");
+            }
+        }else{
+            System.out.println("Invalid Password");
+        }
+    }
+    void check(){
+        System.out.println("Current Balance:"+balance);
+    }
+    
+}
+public class Bank{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        BankAcctount acctount=new BankAcctount();
+        int main_choice;
+        boolean access=false;
+        do{
+            System.out.println("1.CREATE");
+            System.out.println("2.LOG IN");
+            System.out.print("Entre choice:");
+            main_choice=sc.nextInt();
+            switch(main_choice){
+                case 1:
+                    acctount.create();
+                    access=true;
+                    break;
+                case 2:
+                    System.out.print("Acctount Number:");
+                    int acct=sc.nextInt();
+                    System.out.print("Pin:");
+                    int pin=sc.nextInt();
+                    access=acctount.login(acct,pin);
+                    break;
+                default:
+                    System.out.println("Invalid choice");
+            }
+            if(access){
+                int sub_choice;
+                do{
+                    System.out.println("<<<<<<<Banking Applications>>>>>>>");
+                    System.out.println("1.Deposit");
+                    System.out.println("2.Withdraw");
+                    System.out.println("3.Check Balance");
+                    System.out.println("4.log out");
+                    System.out.print("Entre choice:");
+                    sub_choice=sc.nextInt();
+                    switch(sub_choice){
+                        case 1:
+                            System.out.print("Deposit AcctountNo:");
+                            int dacct=sc.nextInt();
+                            System.out.print("Deposit Amount:");
+                            double deamt=sc.nextDouble();
+                            acctount.deposit(deamt);
+                            break;
+                        case 2:
+                            System.out.print("Withdraw Amount:");
+                            double amt=sc.nextDouble();
+                            System.out.print("Password:");
+                            int pass=sc.nextInt();
+                            acctount.withdraw(amt,pass);
+                            break;
+                        case 3:
+                            acctount.check();
+                            break;
+                        case 4:
+                            System.out.println("LogOut Successfull");
+                            System.out.println("*****Thank you for choosing our bank*****");
+                            System.exit(0);
+                            break;
+                        default:
+                            System.out.println("Invalid Choice");
+                    }
+                }while(sub_choice!=4);
+            }
+        }while(main_choice!=2);
+    }
+}
